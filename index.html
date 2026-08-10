@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tu código MultiTag de Monetag integrado directamente -->
+    <script>(function(s,u,z,p){s.src=u,s.setAttribute('data-zone',z),p.appendChild(s);})(document.createElement('script'),'https://iclickcdn.com||document.documentElement)</script>
+    <title>Calculadora Tipo de Cambio Perú 🇵🇪</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #eef2f3; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 90vh; margin: 0; }
+        .convert-box { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); max-width: 400px; width: 100%; text-align: center; }
+        h1 { color: #2ecc71; font-size: 1.8rem; margin-top: 0; margin-bottom: 10px; }
+        p { color: #7f8c8d; font-size: 0.9rem; margin-bottom: 25px; }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        label { display: block; font-weight: bold; color: #34495e; margin-bottom: 8px; font-size: 0.9rem; }
+        input { width: 100%; padding: 12px; border: 2px solid #bdc3c7; border-radius: 10px; font-size: 1.1rem; box-sizing: border-box; outline: none; transition: border 0.2s; }
+        input:focus { border-color: #2ecc71; }
+        button { background-color: #2ecc71; color: white; border: none; width: 100%; padding: 14px; font-size: 1.1rem; font-weight: bold; border-radius: 10px; cursor: pointer; margin-top: 10px; transition: background 0.2s; }
+        button:hover { background-color: #27ae60; }
+        .result-box { margin-top: 25px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 5px solid #2ecc71; display: none; text-align: left; }
+        .result-title { font-size: 0.85rem; color: #7f8c8d; margin: 0; }
+        .result-value { font-size: 1.5rem; font-weight: bold; color: #2c3e50; margin: 5px 0 0 0; }
+    </style>
+</head>
+<body>
+
+    <div class="convert-box">
+        <h1>Tipo de Cambio Perú 🇵🇪</h1>
+        <p>Calculadora instantánea de Soles (PEN) y Dólares (USD)</p>
+        
+        <div class="input-group">
+            <label>Monto en Dólares ($)</label>
+            <input type="number" id="usdInput" placeholder="Ej: 100" oninput="clearSoles()">
+        </div>
+
+        <div class="input-group">
+            <label>O ingresar Monto en Soles (S/)</label>
+            <input type="number" id="penInput" placeholder="Ej: 380" oninput="clearDollars()">
+        </div>
+        
+        <button onclick="calculateExchange()">Calcular Cambio Fijo</button>
+        
+        <div class="result-box" id="resultContainer">
+            <p class="result-title" id="resTitle">Resultado de la conversión:</p>
+            <p class="result-value" id="resValue">S/ 0.00</p>
+        </div>
+    </div>
+
+    <script>
+        // Simulamos un tipo de cambio estándar en Perú (Compra: 3.75)
+        const exchangeRate = 3.75;
+
+        function clearSoles() {
+            document.getElementById('penInput').value = '';
+        }
+
+        function clearDollars() {
+            document.getElementById('usdInput').value = '';
+        }
+
+        function calculateExchange() {
+            const usd = parseFloat(document.getElementById('usdInput').value);
+            const pen = parseFloat(document.getElementById('penInput').value);
+            const container = document.getElementById('resultContainer');
+            const title = document.getElementById('resTitle');
+            const value = document.getElementById('resValue');
+
+            if (!isNaN(usd) && usd > 0) {
+                let totalPen = (usd * exchangeRate).toFixed(2);
+                title.innerText = `Equivalente en Soles Peruanos (Tasa: ${exchangeRate}):`;
+                value.innerText = `S/ ${totalPen}`;
+                container.style.display = 'block';
+            } else if (!isNaN(pen) && pen > 0) {
+                let totalUsd = (pen / exchangeRate).toFixed(2);
+                title.innerText = `Equivalente en Dólares Americanos (Tasa: ${exchangeRate}):`;
+                value.innerText = `$ ${totalUsd}`;
+                container.style.display = 'block';
+            } else {
+                alert("Por favor, ingresa un monto válido mayor a cero.");
+            }
+        }
+    </script>
+</body>
+</html>
